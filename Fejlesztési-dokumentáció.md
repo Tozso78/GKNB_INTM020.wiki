@@ -19,7 +19,7 @@
 * Python 3.3+
 
 # 5. Fejlesztési kód részletezése
-## faceCapture.py
+### faceCapture.py
 
 Ez a kód felelős, hogy a webkameráról elmentse a mentett képeket, egy adott mappába
 
@@ -56,7 +56,7 @@ while True:
 
 ```
 
-## faceTrainer.py
+### faceTrainer.py
 Ez a kód felelős azért, hogy az elmentett képeken felismerja az arcokat és azokat megtanulja felismerni.
 
 Beállítjuk hogy a képek elemnzésénél a Haar objektum felismerést akarjuk használni az arc felismeréséhez.
@@ -111,7 +111,75 @@ for root, dirs, files in os.walk(face_images):
 ```
 
 
-## faceRecognition.py
+### faceRecognition.py
+Ez a kód felelés a már megtanított arc felismeréséért
+
+Az eltárolt arcok nevének kiolvasása faceid sorrendben a kiiratáshoz a webkamera képére, az adatbázisból
+```python
+    conn = sqlite3.connect('database/logonSystem.db')
+    cur = conn.cursor()
+    cur.execute('CREATE TABLE IF NOT EXISTS userLogon (name text, logonDate text)')
+    conn.commit()
+    cur.execute('SELECT name FROM userData order by faceid')
+    rows = cur.fetchall()
+
+    for row in rows:
+        names.append(row[0])
+        loggedIn.append(0)
+```
+
+Beállítjuk hogy az RGB led vezérlő lábai hányas pinre vannak kötve az eszközön, ezzel tudjuk majd vezérelni hogy a led milyen színnel égjen
+```python
+  # led_red = LED(16)
+  # led_green = LED(20)
+```
+
+Elindítjuk az arcfelismerést.
+A kamera által felvett képek szürkeskássá alakítjuk és megnézzük találunk-e rajta arcot.
+Ha igen, akkor bekeretezzük, és megnézzük hogy a megtalált arc megvan-e nálunk, ha megvan, akkor bekapcsoljuk a ledet zöld szinnel, a belépés idejét elmentjük az adatbázisba, és küldünk egy emailt a belépés tényéről
+Ha nem találtunk ilyen arcot, akkor Unknown feliratot teszünk ki a videora és a piros szinnel kapcsoljuk be a ledet.
+Az arcfelismerés addig megy, amig 'Esc'-et nem nyomunk
+```python
+while True:
+        ret, img = camera.read()
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        faces = face_cascade.detectMultiScale(
+            gray,
+            scaleFactor=1.2,
+            minNeighbors=5,
+            minSize=(20, 20)
+        )
+
+        for (x, y, w, h) in faces:
+            cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
+            face_id, confidence = recognizer.predict(gray[y:y + h, x:x + w])
+
+            if confidence < 100:
+                led_red.off()
+                led_green.on()
+                name = names[face_id]
+                confidence = "  {0}%".format(round(100 - confidence))
+                if loggedIn[face_id] == 0:
+                    print(name)
+                    loggedIn[face_id] = 1;
+                    cur.execute("INSERT INTO userLogon VALUES ('" + str(name) + "', datetime('now'))")
+                    conn.commit()
+                    sendemail(name)
+            else:
+                led_green.off()
+                led_red.on()
+                name = "unknown"
+                confidence = "  {0}%".format(round(100 - confidence))
+
+            cv2.putText(img, str(name), (x + 5, y - 5), font, 1, (255, 255, 255), 2)
+            # cv2.putText(img, str(confidence), (x + 5, y + h - 5), font, 1, (255, 255, 0), 1)
+
+        cv2.imshow('Arc felismeres', img)
+        key = cv2.waitKey(10) & 0xff  # Press 'ESC' for exiting video
+        if key == 27:
+            break
+```
+
 ## report.py
 ## logonSystem.py
 # 6. Képek a kész projektről
