@@ -130,8 +130,8 @@ Az eltárolt arcok nevének kiolvasása faceid sorrendben a kiiratáshoz a webka
 
 Beállítjuk hogy az RGB led vezérlő lábai hányas pinre vannak kötve az eszközön, ezzel tudjuk majd vezérelni hogy a led milyen színnel égjen
 ```python
-  # led_red = LED(16)
-  # led_green = LED(20)
+  led_red = LED(16)
+  led_green = LED(20)
 ```
 
 Elindítjuk az arcfelismerést.
@@ -178,6 +178,36 @@ while True:
         key = cv2.waitKey(10) & 0xff  # Press 'ESC' for exiting video
         if key == 27:
             break
+```
+Ez a funkció végzi az email küldést a meghatározott címre, ami elküldi hogy ki lépett be
+```python
+def sendemail(name):
+    email_user = ''
+    email_password = ''
+
+    sent_from = email_user
+    to = ['hu@hu.hu']
+    subject = 'Sikeres belepes'
+    body = 'Sikeres belepes:' + name
+    email_text = """\
+    From: %s
+    To: %s
+    Subject: %s
+
+    %s
+    """ % (sent_from, ", ".join(to), subject, body)
+
+    try:
+        server = smtplib.SMTP('smtpserver', 25000)
+        server.ehlo()
+        server.login(email_user, email_password)
+        server.sendmail(sent_from, to, email_text)
+        server.close()
+
+        print
+        'Email sent!'
+    except:
+        print('Hiba történt:' , sys.exc_info()[0])
 ```
 
 ## report.py
