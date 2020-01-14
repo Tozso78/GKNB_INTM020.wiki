@@ -235,4 +235,67 @@ def createTable(self):
             currentRow = currentRow + 1
 ```
 ### logonSystem.py
+
+Ez a kód felelős az alkalmazás főképernyőjének a megjelenítéséről, ahonnan a program összes funkciója elérhető
+
+Létrehozzuk a fő ablakot, a toolbar-ra a megfelelő ikonokkal, és bekötjük mögé a funkciókat
+```python
+class MainWindow(QMainWindow):
+
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def faceRecognition(self):
+        recognize()
+
+    def faceTraining(self):
+        name, ok = QInputDialog.getText(self, "Név megadása", "Név")
+        if ok:
+            capture(name)
+
+    def report(self):
+        self.report = report.Report()
+
+    def initUI(self):
+        text_edit = QTextEdit()
+        self.setCentralWidget(text_edit)
+
+        # Arcfelismerés menü
+        recog_act = QAction(QIcon('images/face-recognition.png'), 'Felismerés', self)
+        recog_act.setShortcut('Ctrl+F')
+        recog_act.setStatusTip('Arc felismerés')
+        recog_act.triggered.connect(self.faceRecognition)
+
+        # Traning menü
+        training_act = QAction(QIcon('images/face-training.png'), 'Új személy hozzáadása', self)
+        training_act.setShortcut('Ctrl+T')
+        training_act.setStatusTip('Új személy hozzáadása')
+        training_act.triggered.connect(self.faceTraining)
+
+        # Riportok menü
+        report_act = QAction(QIcon('images/report.png'), 'Riport', self)
+        report_act.setShortcut('Ctrl+R')
+        report_act.setStatusTip('Riport')
+        report_act.triggered.connect(self.report)
+
+        # Kilépés menü
+        quit_act = QAction(QIcon('images/quit.png'), 'Kilépés', self)
+        quit_act.setShortcut('Ctrl+Q')
+        quit_act.setStatusTip('Kilépés')
+        quit_act.triggered.connect(self.close)
+
+        self.statusBar()
+        toolbar = self.addToolBar('MainToolbar')
+        toolbar.addAction(recog_act)
+        toolbar.addAction(training_act)
+        toolbar.addAction(report_act)
+        toolbar.addAction(quit_act)
+
+        self.setGeometry(300, 300, 800, 600)
+        self.setWindowTitle('Beléptető rendszer')
+        self.show()
+
+
+```
 # 6. Képek a kész projektről
