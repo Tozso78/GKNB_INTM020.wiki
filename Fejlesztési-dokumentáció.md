@@ -6,8 +6,10 @@
 
 ![Osztály diagramm](https://user-images.githubusercontent.com/15114489/72341079-b0c13580-36c9-11ea-8a61-7a7f4c3e9080.png)
 
-# 2. Áramöri terv
-![Áramköri terv](https://user-images.githubusercontent.com/15114489/72347012-6fd01d80-36d7-11ea-9408-f83f6f17907c.png)
+# 2. Áramöri tervek
+![Áramköri terv](https://user-images.githubusercontent.com/15114489/72374477-ae330000-370a-11ea-8e5e-e7504b004333.png)
+
+![Áramköri terv](https://user-images.githubusercontent.com/15114489/72374477-ae330000-370a-11ea-8e5e-e7504b004333.png)
 
 # 3. Felhasznált 3rd party library-k:
 * PyQt5: [Weboldal](https://pypi.org/project/PyQt5/) 
