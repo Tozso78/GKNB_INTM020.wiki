@@ -6,19 +6,22 @@
 
 ![Osztály diagramm](https://user-images.githubusercontent.com/15114489/72341079-b0c13580-36c9-11ea-8a61-7a7f4c3e9080.png)
 
-# 2. Felhasznált 3rd party library-k:
+# 2. Áramöri terv
+![Áramköri terv](https://user-images.githubusercontent.com/15114489/72347012-6fd01d80-36d7-11ea-9408-f83f6f17907c.png)
+
+# 3. Felhasznált 3rd party library-k:
 * PyQt5: [Weboldal](https://pypi.org/project/PyQt5/) 
 * OpenCV: [Weboldal](https://opencv.org/) 
 
-# 3. A program működéséhez szükséges hardver eszközök:
+# 4. A program működéséhez szükséges hardver eszközök:
 * Raskberry PI 3
 * USB-s Webkamera vagy Raspberry PI camera modul
 * RGB led
 
-# 4. A program működéséhez szükséges szofver felételek:
+# 5. A program működéséhez szükséges szofver felételek:
 * Python 3.3+
 
-# 5. Fejlesztési kód részletezése
+# 6. Fejlesztési kód részletezése
 ### faceCapture.py
 
 Ez a kód felelős, hogy a webkameráról elmentse a mentett képeket, egy adott mappába
@@ -298,4 +301,4 @@ class MainWindow(QMainWindow):
 
 
 ```
-# 6. Képek a kész projektről
+# 7. Képek a kész projektről
