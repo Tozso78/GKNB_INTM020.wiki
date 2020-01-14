@@ -210,6 +210,29 @@ def sendemail(name):
         print('Hiba történt:' , sys.exc_info()[0])
 ```
 
-## report.py
-## logonSystem.py
+### report.py
+Ez a kód jeleníti meg a sikeres belépéseket egy táblázatba
+
+Lekérdezzük az adatbázisból az elmentett adatokat, beállítjuk a táblázat oszlopait majd afejlécének a neveit
+és a kinyert adatokból feltöltjük a táblázat sorait
+```python
+def createTable(self):
+        # Create table
+        conn = sqlite3.connect('database/logonSystem.db')
+        cur = conn.cursor()
+        cur.execute('SELECT * FROM userLogon')
+        rows = cur.fetchall()
+        conn.close()
+
+        currentRow = 0
+        self.tableWidget.setRowCount(len(rows))
+        self.tableWidget.setColumnCount(2)
+        self.tableWidget.setHorizontalHeaderLabels(['Név', 'Belépés dátuma'])
+
+        for row in rows:
+            self.tableWidget.setItem(currentRow, 0, QTableWidgetItem(row[0]))
+            self.tableWidget.setItem(currentRow, 1, QTableWidgetItem(row[1]))
+            currentRow = currentRow + 1
+```
+### logonSystem.py
 # 6. Képek a kész projektről
