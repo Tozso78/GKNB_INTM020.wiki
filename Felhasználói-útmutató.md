@@ -48,9 +48,17 @@ Ha sikeres a felismerés, akkor a személy arca zöld kerettel jelölődik és a
 
 A sikeres belépés ténye, loggolódik az adatbázisba, a raspberry pi eszközön a led zölden világít.
 
-Ha az adott személyt nem sikerült felismerni, akkor a képen a Unknown (Ismeretlen) felirat jelenik meg, és az eszközön a a led pirosan világít.
+![Arc felismerés](https://user-images.githubusercontent.com/15114489/72422208-4cae7800-3782-11ea-9629-9dbb7957e82e.png)
+
+
+Ha az adott személyt nem sikerült felismerni, akkor a képen a Unknown (Ismeretlen) felirat jelenik meg, 
 
 ![Arc felismerés](https://user-images.githubusercontent.com/15114489/72421905-afebda80-3781-11ea-86f2-215214d9c51a.png)
+
+és az eszközön a a led pirosan világít.
+
+![Arc felismerés](https://user-images.githubusercontent.com/15114489/72422107-1c66d980-3782-11ea-96c4-391593096116.png)
+
 
 
 ## 4. Riportolás
