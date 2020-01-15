@@ -159,14 +159,14 @@ while True:
             cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
             face_id, confidence = recognizer.predict(gray[y:y + h, x:x + w])
 
-            if confidence < 100:
+            if round(100 - confidence) > 40:
                 led_red.off()
                 led_green.on()
-                name = names[face_id]
+                name = names[face_id - 1]
                 confidence = "  {0}%".format(round(100 - confidence))
-                if loggedIn[face_id] == 0:
+                if loggedIn[face_id - 1] == 0:
                     print(name)
-                    loggedIn[face_id] = 1;
+                    loggedIn[face_id - 1] = 1;
                     cur.execute("INSERT INTO userLogon VALUES ('" + str(name) + "', datetime('now'))")
                     conn.commit()
                     sendemail(name)
