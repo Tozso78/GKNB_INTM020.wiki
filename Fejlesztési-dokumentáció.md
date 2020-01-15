@@ -7,7 +7,7 @@
 ![Osztály diagramm](https://user-images.githubusercontent.com/15114489/72341079-b0c13580-36c9-11ea-8a61-7a7f4c3e9080.png)
 
 # 2. Áramöri tervek
-![Áramköri terv](https://user-images.githubusercontent.com/15114489/72374477-ae330000-370a-11ea-8e5e-e7504b004333.png)
+![Áramköri terv](https://user-images.githubusercontent.com/15114489/72411690-c38c4680-376b-11ea-9a91-4b06bfd50748.png)
 
 ![Áramköri terv](https://user-images.githubusercontent.com/15114489/72374477-ae330000-370a-11ea-8e5e-e7504b004333.png)
 
