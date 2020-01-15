@@ -304,3 +304,18 @@ class MainWindow(QMainWindow):
 
 ```
 # 7. Képek a kész projektről
+
+## Az összeállított rendszer működés közben
+![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72412162-f7b43700-376c-11ea-8ae4-0a5f8aecd180.png)
+
+## Főképernyő
+
+![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72412162-f7b43700-376c-11ea-8ae4-0a5f8aecd180.png)
+
+## Arcfelismerés képernyő
+
+![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72412162-f7b43700-376c-11ea-8ae4-0a5f8aecd180.png)
+
+## Riport képernyő
+
+![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72412162-f7b43700-376c-11ea-8ae4-0a5f8aecd180.png)
