@@ -314,7 +314,7 @@ class MainWindow(QMainWindow):
 
 ## Arcfelismerés képernyő
 
-![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72412162-f7b43700-376c-11ea-8ae4-0a5f8aecd180.png)
+![AZ elkészül projekt](https://user-images.githubusercontent.com/15114489/72328669-a2681f00-36b3-11ea-9d3c-e14c552cdc11.png)
 
 ## Riport képernyő
 
