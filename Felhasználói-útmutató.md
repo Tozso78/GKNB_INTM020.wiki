@@ -41,15 +41,17 @@ Amikor befejeztük a képek készítését, az 'ESC' billenytű megnyomása utá
 
 Ezen az ablakon történik a személyek felismerése.
 
-Az Arcfelismerés ablak, a Felismerés gomb-ra (![Felismerés](https://user-images.githubusercontent.com/15114489/72328596-7cdb1580-36b3-11ea-83e1-349d5469a669.png)) kattintással nyílik meg: 
-
-![Arc felismerés](https://user-images.githubusercontent.com/15114489/72328669-a2681f00-36b3-11ea-9d3c-e14c552cdc11.png)
+Az Arcfelismerés ablak, a Felismerés gomb-ra (![Felismerés](https://user-images.githubusercontent.com/15114489/72328596-7cdb1580-36b3-11ea-83e1-349d5469a669.png)) kattintással nyílik meg. 
 
 Ha sikeres a felismerés, akkor a személy arca zöld kerettel jelölődik és a keret felett megjelenik a személy neve.
+![Arc felismerés](https://user-images.githubusercontent.com/15114489/72421827-8632b380-3781-11ea-9abc-0c3e3c6aa57c.png)
 
 A sikeres belépés ténye, loggolódik az adatbázisba, a raspberry pi eszközön a led zölden világít.
 
 Ha az adott személyt nem sikerült felismerni, akkor a képen a Unknown (Ismeretlen) felirat jelenik meg, és az eszközön a a led pirosan világít.
+
+![Arc felismerés](https://user-images.githubusercontent.com/15114489/72421905-afebda80-3781-11ea-86f2-215214d9c51a.png)
+
 
 ## 4. Riportolás
 
