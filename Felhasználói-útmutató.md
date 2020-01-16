@@ -29,7 +29,7 @@ Az új személy hozzáadása ablak, az Új személy hozzáadása gomb-ra (![Új 
 Itt meg kell adni a felismerendő személy nevét.
 A név megadása után megjelenik a kamera képe:
 
-Zso![Arc mentés](https://user-images.githubusercontent.com/15114489/72328526-5b7a2980-36b3-11ea-8551-63c968fa52aa.png)
+![Arc mentés](https://user-images.githubusercontent.com/15114489/72328526-5b7a2980-36b3-11ea-8551-63c968fa52aa.png)
 
 A 'SPACE' gomb megnyomásával, a program képeket készít a felismerendő személyről.
 
