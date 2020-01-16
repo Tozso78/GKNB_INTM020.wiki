@@ -35,7 +35,7 @@ A 'SPACE' gomb megnyomásával, a program képeket készít a felismerendő szem
 
 A pontos felismeréshez célszerű 3-4 képet készíteni.
 
-Amikor befejeztük a képek készítését, az 'ESC' billenytű megnyomása után, a eltárolya a személy és a hozzátartozó felismerési adatok.
+Amikor befejeztük a képek készítését, az 'ESC' billenytű megnyomása után, a eltárolja a személy és a hozzátartozó felismerési adatok.
 
 ## 3. Arcfelismerés
 
